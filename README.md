@@ -182,6 +182,24 @@ never drifts. Regenerate after changing commands with `go generate ./internal/sk
 
 ---
 
+## Path conventions
+
+AgentStore commands take paths in one of two forms, depending on what the command
+acts on:
+
+- **Working-tree paths** — files in your local checkout. Used by `add`, `rm`,
+  `checkout`, and the path filters on `log`/`diff`; shown by `status`, `log`,
+  `show`, and `diff`. Written **relative, with no leading slash** (`strategy/icp.md`),
+  exactly like an ordinary file path. A leading slash is treated as a
+  filesystem-absolute path and rejected as outside the repo. Output from `log` and
+  `status` pastes directly into `add`/`rm`.
+- **Store paths** — addresses in the repo's namespace, independent of any checkout,
+  always written **`/`-rooted**. `grant`/`revoke` take an exact path
+  (`/strategy/icp.md`) or a subtree wildcard (`/strategy/*`, or `/*` for the whole
+  repo); a bare `/` is not a valid grant pattern. `watch` takes a path *prefix*, so
+  omit it (or pass `/`) to watch the whole repo. `permissions <path>` queries the
+  grants effective at a path.
+
 ## CLI reference
 
 ### Store setup

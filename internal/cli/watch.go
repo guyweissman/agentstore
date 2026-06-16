@@ -3,7 +3,6 @@ package cli
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -68,10 +67,17 @@ func watchPathPrefix(args []string) (string, error) {
 	if len(args) == 0 {
 		return "/", nil
 	}
-	if !strings.HasPrefix(args[0], "/") {
-		return "", errors.New(`watch paths are repo paths and must start with "/" (e.g. /strategy)`)
+	p, err := parseStorePath(args[0])
+	if err != nil {
+		return "", err
 	}
-	return args[0], nil
+	// watch subscribes to a subtree prefix, not an access pattern. A wildcard
+	// would be matched literally server-side and silently match nothing, so
+	// reject it and steer to the prefix form.
+	if strings.Contains(p, "*") {
+		return "", fmt.Errorf("watch takes a path prefix, not a pattern — remove the wildcard (e.g. watch /strategy, or watch / for the whole repo)")
+	}
+	return p, nil
 }
 
 // RunWatch streams events to onEvent, reconnecting with the last cursor after a
