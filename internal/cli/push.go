@@ -110,7 +110,7 @@ func newPushCmd() *cobra.Command {
 					} else {
 						head = shortID(head)
 					}
-					fmt.Fprintf(os.Stderr, "  %s (server head: %s)\n", c.Path, head)
+					fmt.Fprintf(os.Stderr, "  %s (server head: %s)\n", worktreeDisplay(c.Path), head)
 				}
 				return fmt.Errorf("push rejected; run \"pull\" to reconcile, then push again")
 			}

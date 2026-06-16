@@ -69,7 +69,7 @@ func RunShow(w interface{ WriteString(string) (int, error) }, s *store.Store, co
 	write("\n    %s\n\n", c.Message)
 
 	for _, f := range c.Files {
-		write("%s  %s\n", changeSymbol(f.ChangeType), f.Path)
+		write("%s  %s\n", changeSymbol(f.ChangeType), worktreeDisplay(f.Path))
 		if f.ObjectHash != "" {
 			data, err := s.Objects.ReadObject(f.ObjectHash)
 			if err == nil {

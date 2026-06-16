@@ -169,7 +169,7 @@ func RunCheckout(s *store.Store, idx *index.Index, repoRoot, commitID, storePath
 		return err
 	}
 
-	fmt.Printf("restored %s to commit %s\n", storePath, shortID(commitID))
+	fmt.Printf("restored %s to commit %s\n", worktreeDisplay(storePath), shortID(commitID))
 	return nil
 }
 
@@ -251,7 +251,7 @@ func RunCheckoutRepo(s *store.Store, idx *index.Index, repoRoot, commitID string
 	}
 	sort.Strings(untracked)
 	for _, p := range untracked {
-		fmt.Printf("  left untracked %s (new file, absent at target)\n", p)
+		fmt.Printf("  left untracked %s (new file, absent at target)\n", worktreeDisplay(p))
 	}
 
 	staged, err = idx.Entries()

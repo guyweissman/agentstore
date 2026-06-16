@@ -26,7 +26,7 @@ func StorePath(repoRoot, hostPath string) (string, error) {
 		return "", err
 	}
 	if strings.HasPrefix(rel, "..") {
-		return "", fmt.Errorf("%s is outside the repo", hostPath)
+		return "", fmt.Errorf("%q is outside the repo", hostPath)
 	}
 	// Convert to forward slashes and prepend /.
 	storePath := "/" + filepath.ToSlash(rel)

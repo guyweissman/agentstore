@@ -95,7 +95,7 @@ func RunCommit(s *store.Store, idx *index.Index, message string) (string, error)
 	for i, e := range entries {
 		// Ensure every non-deletion object is present in the object store.
 		if e.ObjectHash != "" && !s.Objects.HasObject(e.ObjectHash) {
-			return "", fmt.Errorf("object %s for %s not in store (was the file staged?)", e.ObjectHash[:8], e.Path)
+			return "", fmt.Errorf("object %s for %s not in store (was the file staged?)", e.ObjectHash[:8], worktreeDisplay(e.Path))
 		}
 		var size int64
 		if e.ObjectHash != "" {

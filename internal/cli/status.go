@@ -88,7 +88,7 @@ func RunStatus(w interface{ Write([]byte) (int, error) }, s *store.Store, idx *i
 			} else {
 				label = "deleted:   "
 			}
-			out("\t%s %s", label, e.Path)
+			out("\t%s %s", label, worktreeDisplay(e.Path))
 		}
 		out("")
 	}
@@ -116,7 +116,7 @@ func RunStatus(w interface{ Write([]byte) (int, error) }, s *store.Store, idx *i
 		if _, inStaged := stagedByPath[wtp]; inStaged {
 			continue
 		}
-		untracked = append(untracked, wtp)
+		untracked = append(untracked, worktreeDisplay(wtp))
 	}
 	if len(untracked) > 0 {
 		out("Untracked files:")
@@ -152,7 +152,7 @@ func checkUnstaged(s *store.Store, idx *index.Index, repoRoot string, headPaths 
 			continue // staged deletion — already shown in staged section
 		}
 		if _, inWT := wtSet[p]; !inWT {
-			lines = append(lines, "deleted: \t"+p)
+			lines = append(lines, "deleted: \t"+worktreeDisplay(p))
 			continue
 		}
 		hostPath := workspace.HostPath(repoRoot, p)
@@ -172,7 +172,7 @@ func checkUnstaged(s *store.Store, idx *index.Index, repoRoot string, headPaths 
 			referenceHash = head.ObjectHash
 		}
 		if wtHash != referenceHash {
-			lines = append(lines, "modified:\t"+p)
+			lines = append(lines, "modified:\t"+worktreeDisplay(p))
 		}
 	}
 	return lines

@@ -108,7 +108,7 @@ func printLogHuman(commits []*store.Commit) {
 		fmt.Printf("Date:   %s\n\n", time.UnixMilli(c.CreatedAt).UTC().Format(time.RFC3339))
 		fmt.Printf("    %s\n\n", c.Message)
 		for _, f := range c.Files {
-			fmt.Printf("    %s  %s\n", changeSymbol(f.ChangeType), f.Path)
+			fmt.Printf("    %s  %s\n", changeSymbol(f.ChangeType), worktreeDisplay(f.Path))
 		}
 		if len(c.Files) > 0 {
 			fmt.Println()
@@ -136,7 +136,7 @@ func printLogJSON(w io.Writer, commits []*store.Commit) error {
 	for _, c := range commits {
 		files := make([]fileJSON, len(c.Files))
 		for i, f := range c.Files {
-			files[i] = fileJSON{Path: f.Path, ObjectHash: f.ObjectHash, Size: f.Size, ChangeType: f.ChangeType}
+			files[i] = fileJSON{Path: worktreeDisplay(f.Path), ObjectHash: f.ObjectHash, Size: f.Size, ChangeType: f.ChangeType}
 		}
 		parents := c.Parents
 		if parents == nil {

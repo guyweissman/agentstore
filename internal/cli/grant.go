@@ -35,10 +35,14 @@ func newGrantCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := cl.Grant(args[0], args[1], args[2]); err != nil {
+			path, err := parseStorePath(args[2])
+			if err != nil {
 				return err
 			}
-			fmt.Printf("granted %s %s on %s\n", args[0], args[1], args[2])
+			if err := cl.Grant(args[0], args[1], path); err != nil {
+				return err
+			}
+			fmt.Printf("granted %s %s on %s\n", args[0], args[1], storeDisplay(path))
 			return nil
 		},
 	}
@@ -54,10 +58,14 @@ func newRevokeCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			if err := cl.Revoke(args[0], args[1]); err != nil {
+			path, err := parseStorePath(args[1])
+			if err != nil {
 				return err
 			}
-			fmt.Printf("revoked %s on %s\n", args[0], args[1])
+			if err := cl.Revoke(args[0], path); err != nil {
+				return err
+			}
+			fmt.Printf("revoked %s on %s\n", args[0], storeDisplay(path))
 			return nil
 		},
 	}
@@ -73,7 +81,11 @@ func newPermissionsCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			entries, err := cl.Permissions(args[0])
+			path, err := parseStorePath(args[0])
+			if err != nil {
+				return err
+			}
+			entries, err := cl.Permissions(path)
 			if err != nil {
 				return err
 			}
@@ -82,7 +94,7 @@ func newPermissionsCmd() *cobra.Command {
 				return nil
 			}
 			for _, e := range entries {
-				fmt.Printf("%s\t%s\t%s\n", e.Principal, e.Permission, e.Path)
+				fmt.Printf("%s\t%s\t%s\n", e.Principal, e.Permission, storeDisplay(e.Path))
 			}
 			return nil
 		},

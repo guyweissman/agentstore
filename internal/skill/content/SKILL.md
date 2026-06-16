@@ -61,6 +61,25 @@ its releases must be public). Report that and stop — do not retry in a loop.
 - Writes are **commit → push**. The server uses optimistic concurrency: if someone
   else pushed first, your push is rejected and you reconcile (see Loop 4 below).
 
+## Path conventions
+
+Two kinds of path appear, and they are written differently — mixing them up is a
+common mistake:
+
+- **Working-tree paths** name files in your checkout. Used by `store add`,
+  `store rm`, `store checkout`, and the path filters on `store log`/`diff`;
+  shown by `store status`, `store log`, `store show`, and `store diff`.
+  Write them **relative, with no leading slash** (`strategy/icp.md`) — like an
+  ordinary file path. A leading slash here means a filesystem-absolute path and is
+  rejected as "outside the repo". You can paste a path straight out of `store log`
+  or `store status` into `store add`/`rm`.
+- **Store paths** name addresses in the repo's namespace, independent of your
+  checkout, always written **`/`-rooted**. `store grant`/`revoke` take an exact
+  path (`/strategy/icp.md`) or a subtree wildcard (`/strategy/*`, or `/*` for the
+  whole repo); a bare `/` is not a valid grant pattern. `store watch` takes a path
+  *prefix*, so omit it (or pass `/`) to watch the whole repo. `store permissions
+  <path>` queries the grants effective at a path.
+
 ## Loop 0 — Self-host a server (optional)
 
 If there is no remote yet, run one yourself — most setups start this way. The
